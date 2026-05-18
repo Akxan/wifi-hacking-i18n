@@ -6,6 +6,7 @@
 
 **Menu-driven wireless security auditing tool for Kali / Parrot / BlackArch**
 
+[![CI](https://github.com/Akxan/wifi-hacking-i18n/actions/workflows/test.yml/badge.svg)](https://github.com/Akxan/wifi-hacking-i18n/actions/workflows/test.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Python](https://img.shields.io/badge/python-3.6+-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/platform-Kali%20%7C%20Parrot%20%7C%20Ubuntu-green.svg)](#-requirements)
@@ -13,6 +14,8 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **English · [中文](README.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Disclaimer](DISCLAIMER.md)**
+
+![demo](docs/demo.gif)
 
 </div>
 

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Security Vulnerability / 安全漏洞
+    url: https://github.com/Akxan/wifi-hacking-i18n/security/advisories/new
+    about: 私下报告安全漏洞 / Report security issues privately (do NOT open a public issue)
+  - name: 💬 Discussion / 讨论
+    url: https://github.com/Akxan/wifi-hacking-i18n/discussions
+    about: 提问或讨论想法 / Ask questions or discuss ideas
+  - name: 📚 Documentation / 文档
+    url: https://github.com/Akxan/wifi-hacking-i18n/blob/main/ARCHITECTURE.md
+    about: 协议原理与架构图 / Protocol theory and architecture diagrams

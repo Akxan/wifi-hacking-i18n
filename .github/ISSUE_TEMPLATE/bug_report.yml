@@ -1,0 +1,89 @@
+name: 🐛 Bug Report / 缺陷报告
+description: 报告功能性 Bug(非安全漏洞)/ Report a functional bug (not a security issue)
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢报告 Bug!安全漏洞请走 [Security Advisory](https://github.com/Akxan/wifi-hacking-i18n/security/advisories/new),不要在这里提。
+        Thanks for the report! For security issues use [Security Advisory](https://github.com/Akxan/wifi-hacking-i18n/security/advisories/new), not this form.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 描述 / Description
+      description: 出现了什么问题?/ What went wrong?
+      placeholder: 我输入了 X,期望看到 Y,实际看到 Z…
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤 / Reproduction Steps
+      description: 一步一步说明 / Step by step
+      placeholder: |
+        1. 跑 `sudo python3 Wifi-Hacking.py`
+        2. 输入 `4`
+        3. 输入接口 `wlan0mon`
+        4. ……崩了 / it crashed
+    validations:
+      required: true
+
+  - type: textarea
+    id: error
+    attributes:
+      label: 错误信息 / Error Output
+      description: 完整 traceback 或 shell 输出 / Full traceback or shell output
+      render: shell
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统 / OS
+      options:
+        - Kali Linux
+        - Parrot OS
+        - BlackArch
+        - Ubuntu
+        - Kali NetHunter
+        - Termux (Android)
+        - Other (写在描述里 / specify in description)
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python 版本 / Python version
+      placeholder: "3.10.12"
+    validations:
+      required: true
+
+  - type: input
+    id: nic
+    attributes:
+      label: 无线网卡 / Wireless NIC
+      description: 芯片型号(不是品牌)/ Chipset (not brand)
+      placeholder: "Atheros AR9271 / Realtek RTL8812AU / ..."
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: 出错时的界面语言 / Interface language when error occurred
+      options:
+        - 中文 / Chinese
+        - English
+        - 不确定 / Not sure
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: 确认 / Confirmation
+      options:
+        - label: 我已搜索过 issues,这不是重复 / I searched issues; this isn't a duplicate
+          required: true
+        - label: 我只在自己拥有或获授权的网络上测试 / I only test on networks I own or am authorized to test
+          required: true

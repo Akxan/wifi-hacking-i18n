@@ -1,0 +1,62 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: UI / i18n tests
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.8", "3.10", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Show Python version
+        run: python3 --version
+
+      - name: Syntax check (AST parse only, no execution)
+        run: |
+          python3 -c "import ast; ast.parse(open('Wifi-Hacking.py', encoding='utf-8').read()); print('syntax OK')"
+
+      - name: Run UI / i18n tests
+        run: python3 tests/test_ui.py
+
+      - name: Verify translation table integrity
+        run: |
+          python3 -c "
+          import ast
+          tree = ast.parse(open('Wifi-Hacking.py', encoding='utf-8').read())
+          keys = set()
+          for node in ast.walk(tree):
+              if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == 't':
+                  if node.args and isinstance(node.args[0], ast.Constant):
+                      keys.add(node.args[0].value)
+          src = open('Wifi-Hacking.py', encoding='utf-8').read()
+          head = src.split('def t(')[0]
+          ns = {}
+          exec(compile(head, 'x', 'exec'), ns)
+          defined = set(ns['STRINGS'].keys())
+          missing = keys - defined
+          unused = defined - keys
+          assert not missing, f'未定义 key: {missing}'
+          assert not unused, f'未使用 key: {unused}'
+          for k, v in ns['STRINGS'].items():
+              assert 'zh' in v, f'{k} 缺中文'
+              assert 'en' in v, f'{k} 缺英文'
+          print(f'OK: {len(keys)} keys, all bilingual')
+          "

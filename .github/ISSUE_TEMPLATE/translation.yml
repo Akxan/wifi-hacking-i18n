@@ -1,0 +1,45 @@
+name: 🌐 Translation / 翻译贡献
+description: 提交新语言翻译或修正现有翻译 / Submit a new language or fix an existing translation
+labels: ["i18n", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎添加新语言!STRINGS dict 有 34 个 key,每个都需要翻译。
+        Welcome new languages! There are 34 keys in STRINGS, each needs translation.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: 类型 / Type
+      options:
+        - 新语言 / New language
+        - 修正现有翻译 / Fix existing translation
+    validations:
+      required: true
+
+  - type: input
+    id: language
+    attributes:
+      label: 语言 / Language
+      placeholder: "日本語 / 한국어 / Español / ..."
+    validations:
+      required: true
+
+  - type: input
+    id: lang-code
+    attributes:
+      label: ISO 639-1 代码 / Code
+      placeholder: "ja / ko / es / fr / de / ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 详情 / Details
+      placeholder: |
+        新语言: 计划翻译全部 34 个 key,我会提交 PR
+        修正: STRINGS["enter_bssid"]["zh"] 应该是 "..." 而不是 "..."
+    validations:
+      required: true
